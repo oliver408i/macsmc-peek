@@ -1,0 +1,122 @@
+# Encoding notes:
+#   flt  = IEEE754 float, little-endian
+#   ioft = unsigned 64-bit fixed-point (48.16), value = raw / 65536
+
+# These are for the M2 only
+
+==================================================
+CPU TEMPERATURES (°C) — flt
+==================================================
+
+# Primary CPU hotspot sensors (USE THESE)
+Tp02   CPU hotspot / cluster hotspot
+Tp0A   CPU hotspot / cluster hotspot
+Tp0g   CPU hotspot / cluster hotspot
+Tp0o   CPU hotspot / cluster hotspot
+
+# Other valid CPU / SoC temperature sensors, but exact source unknown
+Tp00   CPU / SoC temp
+Tp01   CPU temp
+Tp04   CPU / SoC temp
+Tp05   CPU temp
+Tp06   CPU temp
+Tp08   CPU / SoC temp
+Tp09   CPU temp
+Tp0C   CPU / SoC temp
+Tp0D   CPU temp
+Tp0E   CPU temp
+Tp0f   CPU temp
+Tp0j   CPU temp
+Tp0k   CPU temp
+Tp0m   CPU temp
+Tp0n   CPU temp
+Tp0r   CPU temp
+Tp0s   CPU temp
+
+# Cooler / peripheral CPU-adjacent sensors
+# No confirmed keys for the E-cores temps were found
+Tp0a   SoC / E-core vicinity
+Tp0b   SoC / E-core vicinity
+Tp0c   SoC / E-core vicinity
+Tp0e   SoC / E-core vicinity
+Tp0i   SoC / E-core vicinity
+Tp0q   SoC / E-core vicinity
+
+# Recommended CPU temperature:
+#   CPU_hotspot = max(Tp02, Tp0A, Tp0g, Tp0o)
+
+==================================================
+GPU TEMPERATURES (°C)
+==================================================
+
+# Primary GPU temperature (USE THIS)
+Tg0f   GPU temperature                 (flt)
+
+# Additional GPU-adjacent sensors, exact source not known
+Tg0e   GPU temp / proximity            (flt)
+Tg0m   GPU temp / proximity            (flt)
+Tg0n   GPU temp / proximity            (flt)
+Tg0q   GPU temp / proximity            (flt)
+Tg0r   GPU temp / proximity            (flt)
+
+# Special format something, seems to be gpu, but not known
+TG0H   SoC / GPU proximity              (ioft, °C)
+
+==================================================
+BATTERY
+==================================================
+
+# Battery temperatures (°C)
+TB0T   Battery temperature              (flt)
+TB1T   Battery thermistor 0             (flt)
+TB2T   Battery thermistor 1             (flt)
+
+# Battery electrical
+B0AC   Battery current                  (si16, Amps; signed)
+B0AV   Battery voltage                  (ui16, mV)
+B0FC   Battery full charge capacity     (ui16, capacity units)
+B0RM   Battery remaining capacity       (ui16, capacity units)
+CHBI   Battery charge current           (ui32, mA)
+
+==================================================
+POWER (Watts) — flt
+==================================================
+
+PDTR   DC-in total power
+PSTR   System total power (≈1s delayed)
+PPBR   Battery discharge power
+PHPC   Heatpipe power
+PO3R   3.3V rail power
+PO5R   5V rail power
+PCMC   Camera power
+
+==================================================
+VOLTAGE (Volts) — flt
+==================================================
+
+VD0R   DC-in voltage
+VP0R   PBus rail voltage
+
+==================================================
+CURRENT (Amps) — flt
+==================================================
+
+ID0R   DC-in current
+IO3R   3.3V rail current
+IO5R   Battery BMON current
+IPBR   Battery BMON current
+ICMC   Camera current
+
+==================================================
+SYSTEM / PROXIMITY / SKIN TEMPERATURES (°C)
+==================================================
+
+TCHP   Charger proximity temperature
+TW0P   Wi-Fi / Airport proximity
+TH0a   NAND temperature A
+TH0b   NAND temperature B
+TH0x   NAND maximum temperature
+Th1H   Finstack proximity temperature
+Ts0P   Palm rest temperature
+Ts0S   Bottom skin temperature
+Ts1P   Actuator temperature
